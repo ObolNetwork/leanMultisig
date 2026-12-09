@@ -38,13 +38,13 @@ jobs:
           #   rustflags: -C target-feature=+neon
           #   run_tests: true
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4.4.0
       - name: Install nightly toolchain
-        uses: actions-rust-lang/setup-rust-toolchain@v1
+        uses: actions-rust-lang/setup-rust-toolchain@v1.17.0
         with:
           toolchain: nightly
       - name: Cache cargo build
-        uses: Swatinem/rust-cache@v2
+        uses: Swatinem/rust-cache@v2.9.3
       - name: Build
         run: cargo build --release --all --verbose
         env:
@@ -59,14 +59,14 @@ jobs:
     runs-on: ubuntu-latest
     name: Clippy
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4.4.0
       - name: Install nightly toolchain
-        uses: actions-rust-lang/setup-rust-toolchain@v1
+        uses: actions-rust-lang/setup-rust-toolchain@v1.17.0
         with:
           toolchain: nightly
           components: clippy
       - name: Cache cargo build
-        uses: Swatinem/rust-cache@v2
+        uses: Swatinem/rust-cache@v2.9.3
       - name: Clippy Check
         run: cargo clippy --workspace --all-targets -- -Dwarnings
 
@@ -74,13 +74,13 @@ jobs:
     runs-on: ubuntu-latest
     name: Rustfmt Check
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4.4.0
       - name: Install nightly toolchain
-        uses: actions-rust-lang/setup-rust-toolchain@v1
+        uses: actions-rust-lang/setup-rust-toolchain@v1.17.0
         with:
           toolchain: nightly
           components: rustfmt
       - name: Cache cargo build
-        uses: Swatinem/rust-cache@v2
+        uses: Swatinem/rust-cache@v2.9.3
       - name: Check formatting
         run: cargo fmt --all -- --check
